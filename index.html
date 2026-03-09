@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>數綿羊 - 助眠小工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🐑 數綿羊</h1>
+    <p class="subtitle">睡不著的時候，讓小綿羊帶你入夢</p>
+
+    <div class="counter">
+      <span id="count">0</span>
+      <span class="label">隻綿羊</span>
+    </div>
+
+    <div class="sheep-display" id="sheepDisplay">
+      <!-- 绵羊会在这里出现 -->
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn primary">▶ 開始數</button>
+      <button id="pauseBtn" class="btn" disabled>⏸ 暫停</button>
+      <button id="resetBtn" class="btn">↺ 重設</button>
+    </div>
+
+    <div class="settings">
+      <label>
+        速度（秒/隻）：
+        <input type="range" id="speedRange" min="0.5" max="5" step="0.5" value="2">
+        <span id="speedValue">2.0</span>
+      </label>
+
+      <label>
+        🔊 語音數羊：
+        <input type="checkbox" id="voiceToggle">
+      </label>
+
+      <label>
+        語音語言：
+        <select id="voiceSelect">
+          <option value="zh-TW">中文（台灣）</option>
+          <option value="zh-CN">中文（大陸）</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+
+      <label class="fade-out-setting">
+        🔉 聲音漸弱到無聲：
+        <input type="checkbox" id="fadeOutToggle">
+        <span>開始後</span>
+        <div class="fade-buttons">
+          <button class="fade-btn" data-seconds="30">30秒</button>
+          <button class="fade-btn" data-seconds="60">1分</button>
+          <button class="fade-btn" data-seconds="180">3分</button>
+          <button class="fade-btn" data-seconds="600">10分</button>
+        </div>
+        <span>或自訂：</span>
+        <input type="number" id="fadeOutInput" min="1" max="3600" value="30" step="1" style="width: 60px;">
+        <span>秒</span>
+      </label>
+    </div>
+
+    <p class="hint">💡 提示：閉上眼睛，聽著數羊的聲音，放鬆心情</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
